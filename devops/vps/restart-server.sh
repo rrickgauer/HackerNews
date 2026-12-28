@@ -1,43 +1,61 @@
 #!/bin/bash
 
+set -e
+
+IP_ADDRESS='127.0.0.1'
+VENV='/var/www/HackerNews/src/.venv'
+SERVER_ROOT='/etc/hackernews.ryanrickgauer.com'
+
+#---------------------------------------
+# Compile JavaScript
+#---------------------------------------
 
 echo 'Compiling js...'
+
 cd /var/www/HackerNews/src/hackernews/static/js
 node --max-old-space-size=8192 /usr/bin/rollup -c rollup.config.js --bundleConfigAsCjs
 
+#---------------------------------------
+# Compile CSS
+#---------------------------------------
 
-echo ''
 echo ''
 echo ''
 echo 'Compiling css...'
+
 cd /var/www/HackerNews/src/hackernews/static/css
-sass --quiet style.scss:style.css 
-
-
-IP_ADDRESS='104.225.208.103'
+sass --quiet style.scss:style.css
 
 #---------------------------------------
-# Start up the API
+# Set up the server
 #---------------------------------------
+
 echo ''
 echo ''
-echo ''
-echo 'Starting up server...'
+echo 'Setting up server...'
 
 cd /var/www/HackerNews/src
 
-mod_wsgi-express setup-server \
---user www-data  \
---group www-data  \
---server-name hackernews.ryanrickgauer.com  \
---port 3010   \
---access-log  \
---log-level info   \
---server-root /etc/hackernews.ryanrickgauer.com \
---host $IP_ADDRESS \
---setup-only \
---document-root /var/www/HackerNews/src/hackernews/static \
-hackernews.wsgi
+"$VENV/bin/mod_wsgi-express" setup-server \
+    --user www-data \
+    --group www-data \
+    --server-name hackernews.ryanrickgauer.com \
+    --port 3010 \
+    --access-log \
+    --log-level info \
+    --server-root "$SERVER_ROOT" \
+    --host "$IP_ADDRESS" \
+    --document-root /var/www/HackerNews/src/hackernews/static \
+    hackernews.wsgi
 
-# restart the server
-/etc/hackernews.ryanrickgauer.com/apachectl restart
+#---------------------------------------
+# Restart the server
+#---------------------------------------
+
+echo ''
+echo 'Restarting server...'
+
+"$SERVER_ROOT/apachectl" restart
+
+echo ''
+echo 'Server started successfully.'
