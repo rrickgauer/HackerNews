@@ -1,0 +1,13 @@
+# Normalise text in Git and use the line endings required by each shell.
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Keep favicon images byte-for-byte on every platform.
+*.png binary
+*.ico binary
+
+# Distinguish application sources from bundled libraries and Sass output.
+src/hackernews/static/js/ts/lib/luxon.js linguist-vendored
+src/hackernews/static/css/style.css linguist-generated
+src/hackernews/static/css/style.css.map linguist-generated
