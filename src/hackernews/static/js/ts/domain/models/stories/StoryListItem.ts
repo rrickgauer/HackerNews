@@ -16,6 +16,7 @@ export class StoryItem
     public kids: number[];
     public score: number;
     public title: string;
+    public text?: string;
     public type: string;
     public url: string;
 
@@ -28,6 +29,7 @@ export class StoryItem
         this.score = apiResponse.score;
         this.time = apiResponse.time;
         this.title = apiResponse.title;
+        this.text = apiResponse.text;
         this.type = apiResponse.type;
         this.url = apiResponse.url;
 
