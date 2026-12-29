@@ -13,6 +13,7 @@ export type ApiResponseStory = ApiResponse & {
     descendants: number;
     score: number;
     title: string;
+    text?: string;
     url: string;
 }
 

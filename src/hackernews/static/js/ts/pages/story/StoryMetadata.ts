@@ -6,6 +6,7 @@ export class StoryMetadataElements
 {
     public static readonly container = '#meta-container';
     public static readonly title = '#meta-title';
+    public static readonly text = '#meta-text';
     public static readonly countComments = '#meta-count-comments';
     public static readonly countLikes = '#meta-count-likes';
     public static readonly date = '#meta-date';
@@ -53,6 +54,7 @@ export class StoryMetadata
     private displayData()
     {
         this.displayTitle();
+        this.displayText();
         this.displayCountComments();
         this.displayCountLikes();
         this.displayDate();
@@ -72,6 +74,18 @@ export class StoryMetadata
         }
     }
 
+
+    private displayText()
+    {
+        if (this._storyComp?.text)
+        {
+            // Decode HN's HTML in an inert template and display only the text.
+            const template = document.createElement('template');
+            template.innerHTML = this._storyComp.text;
+            template.content.querySelectorAll('p, pre, br').forEach(el => el.before('\n\n'));
+            $(ELE.text).text(template.content.textContent?.trim() ?? '').prop('hidden', false);
+        }
+    }
 
     /**
      * Display the comment count
